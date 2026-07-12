@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#6b5cff" />
+  <meta name="description" content="Balancing Game - PWA mobile game" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>Balancing Game</title>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+    <div class="bg-orb orb-c"></div>
+
+    <header class="topbar glass">
+      <div>
+        <div class="eyebrow">BALANCING GAME</div>
+        <h1>Trova l'equilibrio</h1>
+      </div>
+      <button id="soundBtn" class="icon-btn" aria-label="Audio">🔊</button>
+    </header>
+
+    <main>
+      <section id="homeScreen" class="screen active">
+        <div class="hero glass">
+          <div class="hero-copy">
+            <span class="pill">128 livelli</span>
+            <h2>Porta tutte le barre al livello obiettivo</h2>
+            <p>Scorri verso l'alto o il basso. Più sei preciso, più punti ottieni.</p>
+          </div>
+          <div class="sample-bars" aria-hidden="true">
+            <div class="mini-bar"><span style="height:72%"></span></div>
+            <div class="mini-bar"><span style="height:48%"></span></div>
+            <div class="mini-bar"><span style="height:63%"></span></div>
+          </div>
+        </div>
+
+        <div class="panel glass">
+          <label for="initials">Le tue iniziali</label>
+          <input id="initials" maxlength="3" value="GGR" inputmode="text" autocomplete="off" />
+          <div class="button-row">
+            <button id="playBtn" class="primary-btn">Gioca</button>
+            <button id="tutorialBtn" class="secondary-btn">Tutorial</button>
+          </div>
+        </div>
+
+        <div class="panel glass">
+          <div class="panel-title-row">
+            <h3>Top 10</h3>
+            <button id="resetScoresBtn" class="text-btn">Azzera</button>
+          </div>
+          <ol id="leaderboard" class="leaderboard"></ol>
+        </div>
+      </section>
+
+      <section id="tutorialScreen" class="screen">
+        <div class="panel glass tutorial-card">
+          <span class="pill">Tutorial</span>
+          <h2>Come si gioca</h2>
+          <div class="tutorial-step"><strong>1.</strong><span>Osserva la barra obiettivo con il bordo luminoso.</span></div>
+          <div class="tutorial-step"><strong>2.</strong><span>Trascina le altre barre verso l'alto o il basso.</span></div>
+          <div class="tutorial-step"><strong>3.</strong><span>Rosso = lontano, giallo = vicino, verde = corretto.</span></div>
+          <div class="tutorial-step"><strong>4.</strong><span>Portale tutte in verde prima che finisca il tempo.</span></div>
+          <button id="tutorialStartBtn" class="primary-btn full">Inizia</button>
+          <button id="tutorialBackBtn" class="secondary-btn full">Indietro</button>
+        </div>
+      </section>
+
+      <section id="gameScreen" class="screen">
+        <div class="hud glass">
+          <div><span>Livello</span><strong id="levelLabel">1</strong></div>
+          <div><span>Punteggio</span><strong id="scoreLabel">0</strong></div>
+          <div><span>Tempo</span><strong id="timeLabel">5.0</strong></div>
+          <button id="pauseBtn" class="icon-btn">⏸</button>
+        </div>
+        <div id="messageBanner" class="message-banner"></div>
+        <div id="barsGrid" class="bars-grid"></div>
+      </section>
+
+      <section id="resultScreen" class="screen">
+        <div class="panel glass result-card">
+          <div id="resultIcon" class="result-icon">🏆</div>
+          <h2 id="resultTitle">Ottimo!</h2>
+          <p id="resultSubtitle">Hai completato il livello.</p>
+          <div class="stats-grid">
+            <div><span>Punteggio</span><strong id="finalScore">0</strong></div>
+            <div><span>Livello</span><strong id="finalLevel">1</strong></div>
+          </div>
+          <button id="nextBtn" class="primary-btn full">Livello successivo</button>
+          <button id="homeBtn" class="secondary-btn full">Torna alla home</button>
+        </div>
+      </section>
+    </main>
+
+    <div id="pauseOverlay" class="overlay hidden">
+      <div class="panel glass pause-card">
+        <h2>Pausa</h2>
+        <button id="resumeBtn" class="primary-btn full">Riprendi</button>
+        <button id="restartBtn" class="secondary-btn full">Ricomincia</button>
+        <button id="quitBtn" class="secondary-btn full">Esci</button>
+      </div>
+    </div>
+
+    <canvas id="fxCanvas"></canvas>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
